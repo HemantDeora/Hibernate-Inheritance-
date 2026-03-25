@@ -6,6 +6,8 @@ import org.hibernate.Transaction;
 
 import com.training.entities.FullTimeEmployee;
 import com.training.entities.PartTimeEmployee;
+import com.training.entities.Student;
+import com.training.entities.instructor;
 import com.training.util.HibernateUtil;
 
 public class App {
@@ -42,6 +44,40 @@ public class App {
         pemp2.setmobileNo(787995081L);
         pemp2.setHourlyRate(2000);
         pemp2.setWorkingHours(6);
+        
+        
+        
+       // Joined Table Inheritance for Student and Instructor
+        
+        Student stu = new Student();
+        stu.setName("Rohit");
+        stu.setEmail("rohit@deora321");
+        stu.setMobileNo(7879692081L);
+        stu.setCourse("JavaFd");
+        stu.setYearOfEnrollment(2025);
+        
+        Student stu2 = new Student();
+        stu2.setName("naveen");
+        stu2.setEmail("naveen@321");
+        stu2.setMobileNo(7859692081L);
+        stu2.setCourse("pythonFd");
+        stu2.setYearOfEnrollment(2025);
+        
+        
+        instructor inst = new instructor();
+        inst.setName("Priya");
+        inst.setEmail("priya@deora321");
+        inst.setMobileNo(7879692081L);
+        inst.setSubject("Java");
+        inst.setSalary(60000);
+        
+        instructor inst2 = new instructor();
+        inst2.setName("Tushar");
+        inst2.setEmail("Tushar@321");
+        inst2.setMobileNo(7879753081L);
+        inst2.setSubject("python");
+        inst2.setSalary(60000);
+        
 
         SessionFactory sf = HibernateUtil.getSessionFactory();
         Transaction tx = null;
@@ -54,6 +90,11 @@ public class App {
             session.persist(femp2);
             session.persist(pemp);
             session.persist(pemp2);
+            
+            session.persist(stu);
+            session.persist(stu2);
+            session.persist(inst);
+            session.persist(inst2);
 
             tx.commit();
             System.out.println("✅ All data inserted successfully!");
